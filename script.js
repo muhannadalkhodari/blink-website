@@ -12,7 +12,7 @@ const output=document.querySelector('#request-output');
 const message=document.querySelector('#message');
 const status=document.querySelector('#status');
 const emailLink=document.querySelector('#send-email');
-const emailAddress='blink.software.solutions@outlook.com';
+const emailAddress='info@blinksoftwaresolutions.com';
 form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);message.value='مرحباً Blink،\n\nالاسم / المؤسسة: '+data.get('name')+'\nنوع الطلب: '+data.get('topic')+'\nالتفاصيل: '+data.get('details')+'\n\nأرغب في معرفة المزيد حول إمكانية التعاون. شكراً.';const subject='طلب مشروع / استفسار — '+data.get('topic');emailLink.href='mailto:'+emailAddress+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message.value);output.hidden=false;status.textContent='';message.focus();message.select();});
 document.querySelector('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.value);status.textContent='تم نسخ الرسالة.';}catch{message.focus();message.select();status.textContent='حدّدنا الرسالة لتتمكن من نسخها يدوياً.';}});
 form.addEventListener('input',e=>{if(e.target!==message){output.hidden=true;status.textContent='';}});
